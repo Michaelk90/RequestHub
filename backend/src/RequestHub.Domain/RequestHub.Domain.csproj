@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Domain layer is pure C#: entities, value objects, enums, domain rules.
+    It has ZERO package references and depends on nothing — everything else
+    depends on it. That direction of dependency is the core of Clean Architecture.
+  -->
+</Project>

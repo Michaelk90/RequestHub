@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Productos"
+  },
+  "form": {
+    "name": "Nombre",
+    "sku": "SKU",
+    "price": "Precio",
+    "submit": "Crear producto",
+    "saving": "Guardando…"
+  },
+  "errors": {
+    "required": "Este campo es obligatorio",
+    "priceMin": "El precio no puede ser negativo"
+  }
+}

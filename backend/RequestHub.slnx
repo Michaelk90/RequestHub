@@ -1,0 +1,15 @@
+<!--
+  .slnx is the modern XML solution format (VS 2022 17.10+ and `dotnet` CLI 9+).
+  It replaces the old GUID-heavy .sln — far easier to read and hand-edit.
+  Open it in Visual Studio exactly like a .sln.
+-->
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RequestHub.Domain/RequestHub.Domain.csproj" />
+    <Project Path="src/RequestHub.Infrastructure/RequestHub.Infrastructure.csproj" />
+    <Project Path="src/RequestHub.Api/RequestHub.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RequestHub.Tests.Integration/RequestHub.Tests.Integration.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Shared by every project under backend/: one target framework
+    for the whole solution, nullable reference types on, implicit usings on.
+    Setting it here (instead of in each .csproj) keeps the projects tiny and
+    guarantees they can never drift onto different framework versions.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

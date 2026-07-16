@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+*.user
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# IDE
+.vs/
+.idea/
+
+# Local secrets / env (never commit real connection strings)
+appsettings.*.local.json
+.env
+.env.local
