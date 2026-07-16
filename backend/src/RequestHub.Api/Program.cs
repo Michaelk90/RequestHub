@@ -1,5 +1,6 @@
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
+using RequestHub.Api.Errors;
 using RequestHub.Domain.Abstractions;
 using RequestHub.Infrastructure.Ai;
 using RequestHub.Infrastructure.Persistence;
@@ -31,6 +32,13 @@ builder.Services.AddHttpClient<IRequestAnalyzer, AnthropicRequestAnalyzer>((sp, 
     http.Timeout = TimeSpan.FromSeconds(100);
 });
 
+// --- Errors --------------------------------------------------------------
+// RFC 7807 ProblemDetails everywhere. AddProblemDetails() wires up the
+// IProblemDetailsService used by the global handler below; the handler turns any
+// UNHANDLED exception into a generic 500 without leaking internals (see #6).
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 // --- API -----------------------------------------------------------------
 builder.Services
     .AddFastEndpoints()   // scans this assembly for Endpoint<> classes
@@ -38,10 +46,20 @@ builder.Services
 
 var app = builder.Build();
 
+// Must be early so it wraps everything downstream (FastEndpoints included) and no
+// default developer error page can run in its place.
+app.UseExceptionHandler();
+
 app.UseSerilogRequestLogging();
 
 // Every route is served under /api (a single global prefix for the whole API).
-app.UseFastEndpoints(c => c.Endpoints.RoutePrefix = "api");
+// Errors.UseProblemDetails() makes FastEndpoints emit validation (400) failures as
+// RFC 7807 application/problem+json instead of its custom ErrorResponse shape.
+app.UseFastEndpoints(c =>
+{
+    c.Endpoints.RoutePrefix = "api";
+    c.Errors.UseProblemDetails();
+});
 
 if (app.Environment.IsDevelopment())
 {

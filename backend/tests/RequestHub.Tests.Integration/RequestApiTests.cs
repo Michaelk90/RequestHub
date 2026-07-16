@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Xunit;
 
 namespace RequestHub.Tests.Integration;
@@ -46,6 +47,30 @@ public sealed class RequestApiTests(ApiFactory factory)
             new { Title = "Has title", Content = "" });
 
         Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+    }
+
+    [Fact]
+    public async Task CreateRequest_WithEmptyTitle_Returns400AsRfc7807ProblemDetails()
+    {
+        var res = await _client.PostAsJsonAsync(
+            "/api/requests",
+            new { Title = "", Content = "some content" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+
+        // FastEndpoints' Errors.UseProblemDetails() must emit RFC 7807, not its custom shape.
+        Assert.Equal("application/problem+json", res.Content.Headers.ContentType?.MediaType);
+
+        using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync());
+        var root = doc.RootElement;
+
+        Assert.Equal(JsonValueKind.String, root.GetProperty("title").ValueKind);
+        Assert.Equal(400, root.GetProperty("status").GetInt32());
+
+        // ProblemDetails carries the per-field validation failures under "errors".
+        var errors = root.GetProperty("errors");
+        Assert.Equal(JsonValueKind.Array, errors.ValueKind);
+        Assert.NotEmpty(errors.EnumerateArray());
     }
 
     [Fact]
