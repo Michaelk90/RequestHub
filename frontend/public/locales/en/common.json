@@ -12,5 +12,29 @@
   "errors": {
     "required": "This field is required",
     "priceMin": "Price cannot be negative"
+  },
+  "requests": {
+    "title": "Requests",
+    "form": {
+      "title": "Title",
+      "content": "Content",
+      "submit": "Create request",
+      "saving": "Saving…"
+    },
+    "list": {
+      "loading": "Loading…",
+      "empty": "No requests yet."
+    },
+    "status": {
+      "New": "New",
+      "Analyzed": "Analyzed",
+      "Responded": "Responded"
+    },
+    "errors": {
+      "titleRequired": "Title is required",
+      "titleMax": "Title must be at most 200 characters",
+      "contentRequired": "Content is required",
+      "createFailed": "Could not create the request. Please try again."
+    }
   }
 }

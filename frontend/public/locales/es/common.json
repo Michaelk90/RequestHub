@@ -12,5 +12,29 @@
   "errors": {
     "required": "Este campo es obligatorio",
     "priceMin": "El precio no puede ser negativo"
+  },
+  "requests": {
+    "title": "Solicitudes",
+    "form": {
+      "title": "Título",
+      "content": "Contenido",
+      "submit": "Crear solicitud",
+      "saving": "Guardando…"
+    },
+    "list": {
+      "loading": "Cargando…",
+      "empty": "Aún no hay solicitudes."
+    },
+    "status": {
+      "New": "Nueva",
+      "Analyzed": "Analizada",
+      "Responded": "Respondida"
+    },
+    "errors": {
+      "titleRequired": "El título es obligatorio",
+      "titleMax": "El título no puede superar los 200 caracteres",
+      "contentRequired": "El contenido es obligatorio",
+      "createFailed": "No se pudo crear la solicitud. Inténtalo de nuevo."
+    }
   }
 }
