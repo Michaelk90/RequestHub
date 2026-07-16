@@ -7,7 +7,8 @@ namespace RequestHub.Tests.Integration;
 /// <summary>
 /// Mirrors ProductApiTests: one shared ApiFactory (one container) per class.
 /// </summary>
-public sealed class RequestApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection("Api")]
+public sealed class RequestApiTests(ApiFactory factory)
 {
     private readonly HttpClient _client = factory.CreateClient();
 

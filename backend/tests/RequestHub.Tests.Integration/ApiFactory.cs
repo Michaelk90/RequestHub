@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using RequestHub.Domain.Abstractions;
 using RequestHub.Infrastructure.Persistence;
 using Testcontainers.MsSql;
 using Xunit; // xUnit v3: IAsyncLifetime lives in the Xunit namespace
@@ -27,6 +28,11 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             // Replace the app's DbContext registration with one pointing at the container.
             services.RemoveAll<DbContextOptions<AppDbContext>>();
             services.AddDbContext<AppDbContext>(o => o.UseSqlServer(_sql.GetConnectionString()));
+
+            // Replace the real Anthropic analyzer with a stub so analyze-endpoint logic
+            // is testable without a live API key or network call.
+            services.RemoveAll<IRequestAnalyzer>();
+            services.AddSingleton<IRequestAnalyzer, StubRequestAnalyzer>();
         });
     }
 

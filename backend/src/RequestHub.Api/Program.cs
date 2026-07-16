@@ -1,5 +1,7 @@
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
+using RequestHub.Domain.Abstractions;
+using RequestHub.Infrastructure.Ai;
 using RequestHub.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 using Serilog;
@@ -15,6 +17,19 @@ builder.Host.UseSerilog((ctx, cfg) =>
 // --- Data ----------------------------------------------------------------
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlServer(builder.Configuration.GetConnectionString("AppDb")));
+
+// --- AI analysis ---------------------------------------------------------
+// Typed HttpClient for Anthropic's Messages API. The API key is read from
+// configuration (set it with: dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-...")
+// and is NEVER committed to the repo.
+builder.Services.AddHttpClient<IRequestAnalyzer, AnthropicRequestAnalyzer>((sp, http) =>
+{
+    var cfg = sp.GetRequiredService<IConfiguration>();
+    http.BaseAddress = new Uri(cfg["Anthropic:BaseUrl"] ?? "https://api.anthropic.com");
+    http.DefaultRequestHeaders.Add("x-api-key", cfg["Anthropic:ApiKey"] ?? string.Empty);
+    http.DefaultRequestHeaders.Add("anthropic-version", "2023-06-01");
+    http.Timeout = TimeSpan.FromSeconds(100);
+});
 
 // --- API -----------------------------------------------------------------
 builder.Services

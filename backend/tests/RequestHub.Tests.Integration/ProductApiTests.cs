@@ -8,7 +8,8 @@ namespace RequestHub.Tests.Integration;
 /// IClassFixture shares one ApiFactory (one container) across the tests in this class.
 /// xUnit awaits the fixture's IAsyncLifetime before the first test runs.
 /// </summary>
-public sealed class ProductApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection("Api")]
+public sealed class ProductApiTests(ApiFactory factory)
 {
     private readonly HttpClient _client = factory.CreateClient();
 
