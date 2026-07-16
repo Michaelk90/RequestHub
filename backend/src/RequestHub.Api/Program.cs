@@ -68,7 +68,16 @@ if (app.Environment.IsDevelopment())
     // + `dotnet ef database update` and delete these three lines.
     using (var scope = app.Services.CreateScope())
     {
-        scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreated();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.Database.EnsureCreated();
+
+        // Dev-only sample data (idempotent) so the UI/demo has realistic Requests to show.
+        // Gated by Seed:Enabled (default true) so the integration tests can turn it off and
+        // keep their row counts deterministic — see ApiFactory.
+        if (app.Configuration.GetValue("Seed:Enabled", true))
+        {
+            await db.SeedAsync();
+        }
     }
 
     app.MapOpenApi();               // raw doc at /openapi/v1.json

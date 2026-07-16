@@ -23,6 +23,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        // Never seed sample data in tests — it would make row-count asserts non-deterministic.
+        // The app only seeds when Seed:Enabled is true (default), so force it off here.
+        builder.UseSetting("Seed:Enabled", "false");
+
         builder.ConfigureServices(services =>
         {
             // Replace the app's DbContext registration with one pointing at the container.
