@@ -64,6 +64,33 @@ public sealed class RequestApiTests(ApiFactory factory) : IClassFixture<ApiFacto
         Assert.Equal("New", created.Status);
     }
 
+    [Fact]
+    public async Task GetRequestByPublicId_AfterCreate_Returns200WithDetail()
+    {
+        var create = await _client.PostAsJsonAsync(
+            "/api/requests",
+            new { Title = "View me", Content = "Detail body." });
+        var created = await create.Content.ReadFromJsonAsync<RequestResponseDto>();
+
+        var res = await _client.GetAsync($"/api/requests/{created!.PublicId}");
+
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        var detail = await res.Content.ReadFromJsonAsync<RequestResponseDto>();
+        Assert.NotNull(detail);
+        Assert.Equal(created.PublicId, detail!.PublicId);
+        Assert.Equal("View me", detail.Title);
+        Assert.Equal("New", detail.Status);
+        Assert.Null(detail.Summary);
+    }
+
+    [Fact]
+    public async Task GetRequestByPublicId_WhenUnknown_Returns404()
+    {
+        var res = await _client.GetAsync("/api/requests/req_doesnotexist");
+
+        Assert.Equal(HttpStatusCode.NotFound, res.StatusCode);
+    }
+
     // Superset DTO covering both the create response and the list item shape.
     private sealed record RequestResponseDto(
         string PublicId,
