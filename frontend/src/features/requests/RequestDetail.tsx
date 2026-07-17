@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyzeUnavailableError, useAnalyze, useRequest, useSaveResponse } from './api'
+import { ErrorState, InlineError, Loading } from './states'
 
 // Same status colours as the list. Kept local to avoid coupling the two files.
 function StatusBadge({ status }: { status: string }) {
@@ -20,7 +21,7 @@ function StatusBadge({ status }: { status: string }) {
 
 export function RequestDetail({ publicId, onBack }: { publicId: string; onBack: () => void }) {
   const { t } = useTranslation()
-  const { data: request, isLoading, isError } = useRequest(publicId)
+  const { data: request, isLoading, isError, refetch } = useRequest(publicId)
   const analyze = useAnalyze(publicId)
   const save = useSaveResponse(publicId)
 
@@ -44,8 +45,10 @@ export function RequestDetail({ publicId, onBack }: { publicId: string; onBack: 
         {t('requests.detail.back')}
       </button>
 
-      {isLoading && <p className="text-sm text-gray-500">{t('requests.detail.loading')}</p>}
-      {isError && <p className="text-sm text-red-600">{t('requests.detail.notFound')}</p>}
+      {isLoading && <Loading labelKey="requests.detail.loading" />}
+      {isError && (
+        <ErrorState messageKey="requests.detail.errors.loadFailed" onRetry={() => void refetch()} />
+      )}
 
       {request && (
         <>
@@ -112,11 +115,13 @@ export function RequestDetail({ publicId, onBack }: { publicId: string; onBack: 
             </button>
             {/* 502 → specific friendly message; any other failure → generic. UI stays alive. */}
             {analyze.isError && (
-              <span className="text-sm text-red-600">
-                {analyze.error instanceof AnalyzeUnavailableError
-                  ? t('requests.detail.errors.analyzeUnavailable')
-                  : t('requests.detail.errors.analyzeFailed')}
-              </span>
+              <InlineError
+                messageKey={
+                  analyze.error instanceof AnalyzeUnavailableError
+                    ? 'requests.detail.errors.analyzeUnavailable'
+                    : 'requests.detail.errors.analyzeFailed'
+                }
+              />
             )}
           </div>
 
@@ -144,9 +149,7 @@ export function RequestDetail({ publicId, onBack }: { publicId: string; onBack: 
             >
               {save.isPending ? t('requests.detail.saving') : t('requests.detail.save')}
             </button>
-            {save.isError && (
-              <span className="text-sm text-red-600">{t('requests.detail.errors.saveFailed')}</span>
-            )}
+            {save.isError && <InlineError messageKey="requests.detail.errors.saveFailed" />}
           </section>
         </>
       )}

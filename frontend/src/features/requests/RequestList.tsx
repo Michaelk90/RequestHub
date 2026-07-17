@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useRequests, type RequestItem } from './api'
+import { ErrorState, Loading } from './states'
 
 // Small status badge. Colours are purely cosmetic; the label is translated.
 function StatusBadge({ status }: { status: string }) {
@@ -63,10 +64,11 @@ function RequestRow({
 
 export function RequestList({ onSelect }: { onSelect?: (publicId: string) => void }) {
   const { t } = useTranslation()
-  const { data: requests = [], isLoading } = useRequests()
+  const { data: requests = [], isLoading, isError, refetch } = useRequests()
 
-  // Basic loading/empty handling; polished states are #10.
-  if (isLoading) return <p className="text-sm text-gray-500">{t('requests.list.loading')}</p>
+  if (isLoading) return <Loading labelKey="requests.list.loading" />
+  if (isError)
+    return <ErrorState messageKey="requests.errors.loadFailed" onRetry={() => void refetch()} />
   if (requests.length === 0) return <p className="text-sm text-gray-500">{t('requests.list.empty')}</p>
 
   return (

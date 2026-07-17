@@ -34,12 +34,13 @@
       "titleRequired": "Title is required",
       "titleMax": "Title must be at most 200 characters",
       "contentRequired": "Content is required",
-      "createFailed": "Could not create the request. Please try again."
+      "createFailed": "Could not create the request. Please try again.",
+      "loadFailed": "Could not load requests. Please try again.",
+      "retry": "Retry"
     },
     "detail": {
       "back": "← Back",
       "loading": "Loading…",
-      "notFound": "Request not found.",
       "content": "Content",
       "summary": "Summary",
       "category": "Category",
@@ -51,6 +52,7 @@
       "save": "Save response",
       "saving": "Saving…",
       "errors": {
+        "loadFailed": "Could not load this request. Please try again.",
         "analyzeUnavailable": "AI analysis is temporarily unavailable. Please try again later.",
         "analyzeFailed": "Could not run the analysis. Please try again.",
         "saveFailed": "Could not save the response. Please try again."

@@ -34,12 +34,13 @@
       "titleRequired": "El título es obligatorio",
       "titleMax": "El título no puede superar los 200 caracteres",
       "contentRequired": "El contenido es obligatorio",
-      "createFailed": "No se pudo crear la solicitud. Inténtalo de nuevo."
+      "createFailed": "No se pudo crear la solicitud. Inténtalo de nuevo.",
+      "loadFailed": "No se pudieron cargar las solicitudes. Inténtalo de nuevo.",
+      "retry": "Reintentar"
     },
     "detail": {
       "back": "← Volver",
       "loading": "Cargando…",
-      "notFound": "Solicitud no encontrada.",
       "content": "Contenido",
       "summary": "Resumen",
       "category": "Categoría",
@@ -51,6 +52,7 @@
       "save": "Guardar respuesta",
       "saving": "Guardando…",
       "errors": {
+        "loadFailed": "No se pudo cargar la solicitud. Inténtalo de nuevo.",
         "analyzeUnavailable": "El análisis con IA no está disponible por ahora. Inténtalo de nuevo más tarde.",
         "analyzeFailed": "No se pudo ejecutar el análisis. Inténtalo de nuevo.",
         "saveFailed": "No se pudo guardar la respuesta. Inténtalo de nuevo."

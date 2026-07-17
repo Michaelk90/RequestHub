@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { useCreateRequest } from './api'
+import { InlineError } from './states'
 
 // The Zod schema is the SINGLE SOURCE OF TRUTH: it drives both the runtime validation
 // AND the TypeScript type (via z.infer). The rules MIRROR the backend validator
@@ -37,19 +38,21 @@ export function RequestForm() {
         <span className="text-sm font-medium">{t('requests.form.title')}</span>
         <input className="rounded border px-2 py-1" {...register('title')} />
         {errors.title && (
-          <span className="text-sm text-red-600">
-            {/* too_big → over 200 chars; otherwise it's the empty/required case */}
-            {t(errors.title.type === 'too_big' ? 'requests.errors.titleMax' : 'requests.errors.titleRequired')}
-          </span>
+          // too_big → over 200 chars; otherwise it's the empty/required case
+          <InlineError
+            messageKey={
+              errors.title.type === 'too_big'
+                ? 'requests.errors.titleMax'
+                : 'requests.errors.titleRequired'
+            }
+          />
         )}
       </label>
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-medium">{t('requests.form.content')}</span>
         <textarea rows={4} className="rounded border px-2 py-1" {...register('content')} />
-        {errors.content && (
-          <span className="text-sm text-red-600">{t('requests.errors.contentRequired')}</span>
-        )}
+        {errors.content && <InlineError messageKey="requests.errors.contentRequired" />}
       </label>
 
       <button
@@ -60,10 +63,8 @@ export function RequestForm() {
         {mutation.isPending ? t('requests.form.saving') : t('requests.form.submit')}
       </button>
 
-      {/* Basic error feedback so a failed POST never breaks the UI (polished states = #10). */}
-      {mutation.isError && (
-        <span className="text-sm text-red-600">{t('requests.errors.createFailed')}</span>
-      )}
+      {/* A failed POST never breaks the UI — same inline style as the field/detail errors. */}
+      {mutation.isError && <InlineError messageKey="requests.errors.createFailed" />}
     </form>
   )
 }
