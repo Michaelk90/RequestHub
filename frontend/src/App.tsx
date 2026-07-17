@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RequestForm } from './features/requests/RequestForm'
 import { RequestList } from './features/requests/RequestList'
+import { RequestDetail } from './features/requests/RequestDetail'
 
 export function App() {
   const { t, i18n } = useTranslation()
+  // In-app selection instead of a router (no new library): null = list view, else detail view.
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const toggleLang = () => i18n.changeLanguage(i18n.language.startsWith('es') ? 'en' : 'es')
 
@@ -16,11 +20,21 @@ export function App() {
         </button>
       </header>
 
-      <RequestForm />
-
-      <section>
-        <RequestList />
-      </section>
+      {selectedId ? (
+        // key={selectedId} remounts the detail when switching requests, resetting draft state.
+        <RequestDetail
+          key={selectedId}
+          publicId={selectedId}
+          onBack={() => setSelectedId(null)}
+        />
+      ) : (
+        <>
+          <RequestForm />
+          <section>
+            <RequestList onSelect={setSelectedId} />
+          </section>
+        </>
+      )}
     </main>
   )
 }

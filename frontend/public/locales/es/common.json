@@ -35,6 +35,26 @@
       "titleMax": "El título no puede superar los 200 caracteres",
       "contentRequired": "El contenido es obligatorio",
       "createFailed": "No se pudo crear la solicitud. Inténtalo de nuevo."
+    },
+    "detail": {
+      "back": "← Volver",
+      "loading": "Cargando…",
+      "notFound": "Solicitud no encontrada.",
+      "content": "Contenido",
+      "summary": "Resumen",
+      "category": "Categoría",
+      "priority": "Prioridad",
+      "suggested": "Respuesta sugerida",
+      "finalResponse": "Respuesta final",
+      "analyze": "Analizar con IA",
+      "analyzing": "Analizando…",
+      "save": "Guardar respuesta",
+      "saving": "Guardando…",
+      "errors": {
+        "analyzeUnavailable": "El análisis con IA no está disponible por ahora. Inténtalo de nuevo más tarde.",
+        "analyzeFailed": "No se pudo ejecutar el análisis. Inténtalo de nuevo.",
+        "saveFailed": "No se pudo guardar la respuesta. Inténtalo de nuevo."
+      }
     }
   }
 }

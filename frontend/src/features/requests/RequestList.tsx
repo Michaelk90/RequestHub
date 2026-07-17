@@ -18,9 +18,15 @@ function StatusBadge({ status }: { status: string }) {
   )
 }
 
-function RequestRow({ request }: { request: RequestItem }) {
-  return (
-    <li className="flex flex-col gap-1 rounded border px-3 py-2">
+function RequestRow({
+  request,
+  onSelect,
+}: {
+  request: RequestItem
+  onSelect?: (publicId: string) => void
+}) {
+  const body = (
+    <>
       <div className="flex items-center justify-between gap-2">
         <span className="font-medium">{request.title}</span>
         <StatusBadge status={request.status} />
@@ -33,11 +39,29 @@ function RequestRow({ request }: { request: RequestItem }) {
           {request.priority && <span>{request.priority}</span>}
         </div>
       )}
+    </>
+  )
+
+  // When a selection handler is provided the whole row becomes a keyboard-focusable button
+  // that opens the detail view; publicId is the only identity passed up.
+  return (
+    <li className="rounded border">
+      {onSelect ? (
+        <button
+          type="button"
+          onClick={() => onSelect(request.publicId)}
+          className="flex w-full flex-col gap-1 px-3 py-2 text-left hover:bg-gray-50"
+        >
+          {body}
+        </button>
+      ) : (
+        <div className="flex flex-col gap-1 px-3 py-2">{body}</div>
+      )}
     </li>
   )
 }
 
-export function RequestList() {
+export function RequestList({ onSelect }: { onSelect?: (publicId: string) => void }) {
   const { t } = useTranslation()
   const { data: requests = [], isLoading } = useRequests()
 
@@ -48,7 +72,7 @@ export function RequestList() {
   return (
     <ul className="flex flex-col gap-2">
       {requests.map((r) => (
-        <RequestRow key={r.publicId} request={r} />
+        <RequestRow key={r.publicId} request={r} onSelect={onSelect} />
       ))}
     </ul>
   )
