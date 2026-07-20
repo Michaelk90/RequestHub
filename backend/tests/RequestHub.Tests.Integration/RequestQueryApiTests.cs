@@ -27,6 +27,13 @@ public sealed class RequestQueryApiTests(ApiFactory factory)
         return body!;
     }
 
+    // Runs analysis so the row gets Category="Billing" / Priority="High" from the stub analyzer.
+    private async Task AnalyzeAsync(string publicId)
+    {
+        var res = await _client.PostAsync($"/api/requests/{publicId}/analyze", null);
+        res.EnsureSuccessStatusCode();
+    }
+
     private static int TotalCount(HttpResponseMessage res)
     {
         Assert.True(res.Headers.TryGetValues("X-Total-Count", out var values), "X-Total-Count header missing");
@@ -165,6 +172,61 @@ public sealed class RequestQueryApiTests(ApiFactory factory)
     {
         var res = await _client.GetAsync("/api/requests?sort=title:sideways");
         Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetRequests_FilterByCategory_ReturnsOnlyMatching()
+    {
+        var marker = NewMarker();
+        // Analyzed row gets Category="Billing" (from the stub); the other stays New with a null category.
+        var billing = await CreateAsync($"Billing case {marker}", $"body {marker}");
+        await AnalyzeAsync(billing.PublicId);
+        await CreateAsync($"Uncategorised {marker}", $"body {marker}");
+
+        var res = await _client.GetAsync($"/api/requests?q={marker}&category=Billing");
+        res.EnsureSuccessStatusCode();
+
+        Assert.Equal(1, TotalCount(res)); // the null-category row must be excluded
+        var items = await res.Content.ReadFromJsonAsync<List<RequestDto>>();
+        var only = Assert.Single(items!);
+        Assert.Equal(billing.PublicId, only.PublicId);
+        Assert.Equal("Billing", only.Category);
+    }
+
+    [Fact]
+    public async Task GetRequests_FilterByPriority_ReturnsOnlyMatching()
+    {
+        var marker = NewMarker();
+        // Analyzed row gets Priority="High" (from the stub); the other stays New with a null priority.
+        var high = await CreateAsync($"Urgent {marker}", $"body {marker}");
+        await AnalyzeAsync(high.PublicId);
+        await CreateAsync($"Not analyzed {marker}", $"body {marker}");
+
+        var res = await _client.GetAsync($"/api/requests?q={marker}&priority=High");
+        res.EnsureSuccessStatusCode();
+
+        Assert.Equal(1, TotalCount(res));
+        var items = await res.Content.ReadFromJsonAsync<List<RequestDto>>();
+        var only = Assert.Single(items!);
+        Assert.Equal(high.PublicId, only.PublicId);
+        Assert.Equal("High", only.Priority);
+    }
+
+    [Fact]
+    public async Task GetRequests_SortByCreatedAtAsc_OrdersOldestFirst()
+    {
+        var marker = NewMarker();
+        var first = await CreateAsync($"Oldest {marker}", $"body {marker}");
+        var second = await CreateAsync($"Middle {marker}", $"body {marker}");
+        var third = await CreateAsync($"Newest {marker}", $"body {marker}");
+
+        var res = await _client.GetAsync($"/api/requests?q={marker}&sort=createdAt:asc");
+        res.EnsureSuccessStatusCode();
+
+        var items = await res.Content.ReadFromJsonAsync<List<RequestDto>>();
+        var ids = items!.Select(r => r.PublicId).ToList();
+        // Ascending = oldest first (the reverse of the default newest-first ordering).
+        Assert.Equal(new[] { first.PublicId, second.PublicId, third.PublicId }, ids);
     }
 
     // List item shape including the newly exposed CreatedAtUtc.
