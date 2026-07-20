@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LayoutDashboard, Sparkles, X } from 'lucide-react'
 
@@ -43,6 +44,16 @@ export function Sidebar({
   onHome: () => void
 }) {
   const { t } = useTranslation()
+
+  // Keyboard users can dismiss the open mobile drawer with Escape (backdrop/X close it too).
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
 
   // Dashboard click from the drawer also closes it.
   const goHome = () => {
