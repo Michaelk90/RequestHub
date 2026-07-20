@@ -76,13 +76,20 @@ Everything is prefixed `RequestHub` (backend) / `requesthub-web` (frontend). To 
 
 Multi-tenancy + RLS, auth/JWT (endpoints currently `AllowAnonymous()` — replace with `Roles(...)` when auth is wired), OpenTelemetry, Redis/HybridCache, Polly, Sentry, Aspire, and a shared UI component library. The folder structure is ready for them.
 
-## Reglas del proyecto (v1 congelada hasta 2026-10-13)
-- Alcance v1: crear/listar/ver solicitudes (Requests), análisis con IA (resumen,
-  categoría, prioridad, respuesta sugerida), editar y guardar respuesta final,
-  manejo básico de errores, seed data, README, demo.
-- FUERA de v1: auth/JWT, multi-tenancy, roles, Stripe, pagos, realtime,
-  microservicios, mobile, expandir i18n, theming de Tailwind.
-- No proponer features nuevas mientras existan tareas del backlog sin terminar.
-- No proponer renames ni cambios de stack.
-- Una tarea a la vez. Cambio mínimo que funcione > refactor bonito.
-- Toda sesión termina en commit (feat:, fix:, chore:, test:).
+## Estado del proyecto — v1 entregada, v2 en curso (freeze levantado 2026-07-17)
+- **v1 (entregada):** crear/listar/ver Requests, análisis IA, editar/guardar respuesta
+  final, manejo de errores, seed, README, demo. Issues #1–#12, todos cerrados.
+- **v2 (en curso, por decisión del dueño):** llevar RequestHub al dashboard SaaS completo
+  con features REALES — restyle profesional (ver `RequestHub_Professional_UI_Package`),
+  KPIs, tabla con búsqueda/filtros/paginación, Categories, Auth/usuarios/roles, Analytics
+  con tendencias, Reports, Notifications, Attachments, Settings. El congelamiento de v1 fue
+  **levantado explícitamente**.
+- **Flujo (torre de control):** Central crea y prioriza issues; dos carriles paralelos que
+  NO colisionan — **trabajador 1 = frontend** (`frontend/`), **trabajador 2 = backend**
+  (`backend/`); Central coordina, revisa e integra, y también implementa. Cada tarea: un
+  issue, `git pull --rebase` antes de push, commit convencional (feat:/fix:/chore:/test:)
+  SIN atribución IA, cerrar issue + mover tarjeta a Done.
+- **Disciplina que se mantiene:** una tarea a la vez por carril; cambio mínimo que funcione
+  > refactor bonito; **nada de UI falsa** (el nav crece cuando el módulo existe de verdad);
+  GitHub personal Michaelk90.
+- Renames y cambios de stack siguen requiriendo acuerdo explícito.
