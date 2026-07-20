@@ -13,6 +13,47 @@
     "required": "Este campo es obligatorio",
     "priceMin": "El precio no puede ser negativo"
   },
+  "shell": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchTo": "Cambiar a {{lang}}",
+    "nav": {
+      "label": "Navegación principal",
+      "dashboard": "Panel"
+    },
+    "sideCard": {
+      "title": "Flujo asistido por IA",
+      "body": "Organiza, analiza y responde solicitudes."
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "subtitle": "Crea, gestiona y analiza solicitudes.",
+    "kpis": {
+      "label": "Totales de solicitudes",
+      "total": "Solicitudes totales",
+      "new": "Nuevas",
+      "analyzed": "Analizadas",
+      "responded": "Respondidas"
+    },
+    "create": {
+      "title": "Crear nueva solicitud",
+      "clear": "Limpiar formulario",
+      "titlePlaceholder": "Escribe un título breve para tu solicitud",
+      "contentPlaceholder": "Proporciona detalles, contexto y cualquier información relevante…"
+    },
+    "table": {
+      "heading": "Solicitudes recientes",
+      "subtitle": "Solicitudes disponibles actualmente en el sistema.",
+      "title": "Título",
+      "category": "Categoría",
+      "priority": "Prioridad",
+      "status": "Estado",
+      "action": "Acción",
+      "view": "Ver detalles",
+      "emptyHint": "Crea tu primera solicitud con el formulario de arriba."
+    }
+  },
   "requests": {
     "title": "Solicitudes",
     "form": {
@@ -29,6 +70,11 @@
       "New": "Nueva",
       "Analyzed": "Analizada",
       "Responded": "Respondida"
+    },
+    "priority": {
+      "Low": "Baja",
+      "Medium": "Media",
+      "High": "Alta"
     },
     "errors": {
       "titleRequired": "El título es obligatorio",

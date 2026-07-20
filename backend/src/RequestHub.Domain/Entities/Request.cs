@@ -22,5 +22,9 @@ public sealed class Request : EntityBase
     // Filled in when a human edits/saves the final response.
     public string? FinalResponse { get; set; }
 
+    // Optional link to a curated Category (see the Category entity). Distinct from the
+    // free-text Category string above; nullable so existing requests are unaffected.
+    public long? CategoryId { get; set; }
+
     public RequestStatus Status { get; set; } = RequestStatus.New;
 }

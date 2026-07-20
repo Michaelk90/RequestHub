@@ -32,5 +32,12 @@ public sealed class RequestConfiguration : EntityBaseConfiguration<Request>
             .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
+
+        // Optional link to a curated Category. No navigation property (keeps the free-text
+        // Category string unambiguous); SetNull so deleting a Category doesn't delete requests.
+        builder.HasOne<Category>()
+            .WithMany()
+            .HasForeignKey(r => r.CategoryId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

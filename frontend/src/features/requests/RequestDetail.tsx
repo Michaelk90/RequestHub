@@ -2,22 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyzeUnavailableError, useAnalyze, useRequest, useSaveResponse } from './api'
 import { ErrorState, InlineError, Loading } from './states'
-
-// Same status colours as the list. Kept local to avoid coupling the two files.
-function StatusBadge({ status }: { status: string }) {
-  const { t } = useTranslation()
-  const tone =
-    status === 'Responded'
-      ? 'bg-green-100 text-green-800'
-      : status === 'Analyzed'
-        ? 'bg-blue-100 text-blue-800'
-        : 'bg-gray-100 text-gray-800'
-  return (
-    <span className={`rounded px-2 py-0.5 text-xs font-medium ${tone}`}>
-      {t(`requests.status.${status}`, { defaultValue: status })}
-    </span>
-  )
-}
+import { StatusBadge } from './badges'
 
 export function RequestDetail({ publicId, onBack }: { publicId: string; onBack: () => void }) {
   const { t } = useTranslation()

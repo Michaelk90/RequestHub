@@ -13,6 +13,47 @@
     "required": "This field is required",
     "priceMin": "Price cannot be negative"
   },
+  "shell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchTo": "Switch to {{lang}}",
+    "nav": {
+      "label": "Main navigation",
+      "dashboard": "Dashboard"
+    },
+    "sideCard": {
+      "title": "AI-assisted workflow",
+      "body": "Organize, analyze, and respond to requests."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Create, manage, and analyze requests.",
+    "kpis": {
+      "label": "Request totals",
+      "total": "Total Requests",
+      "new": "New",
+      "analyzed": "Analyzed",
+      "responded": "Responded"
+    },
+    "create": {
+      "title": "Create New Request",
+      "clear": "Clear form",
+      "titlePlaceholder": "Enter a short title for your request",
+      "contentPlaceholder": "Provide details, context, and any relevant information…"
+    },
+    "table": {
+      "heading": "Recent Requests",
+      "subtitle": "Requests currently available in the system.",
+      "title": "Title",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "action": "Action",
+      "view": "View details",
+      "emptyHint": "Create your first request using the form above."
+    }
+  },
   "requests": {
     "title": "Requests",
     "form": {
@@ -29,6 +70,11 @@
       "New": "New",
       "Analyzed": "Analyzed",
       "Responded": "Responded"
+    },
+    "priority": {
+      "Low": "Low",
+      "Medium": "Medium",
+      "High": "High"
     },
     "errors": {
       "titleRequired": "Title is required",

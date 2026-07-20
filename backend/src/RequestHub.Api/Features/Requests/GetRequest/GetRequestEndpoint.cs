@@ -13,7 +13,8 @@ public sealed record RequestDetailResponse(
     string? Summary,
     string? SuggestedResponse,
     string? FinalResponse,
-    string Status);
+    string Status,
+    DateTime CreatedAtUtc);
 
 /// <summary>
 /// View a single request by its PublicId. No input model, so the route parameter is
@@ -44,7 +45,8 @@ public sealed class GetRequestEndpoint(AppDbContext db)
                 r.Summary,
                 r.SuggestedResponse,
                 r.FinalResponse,
-                r.Status.ToString()))
+                r.Status.ToString(),
+                r.CreatedAtUtc))
             .FirstOrDefaultAsync(ct);
 
         if (detail is null)
